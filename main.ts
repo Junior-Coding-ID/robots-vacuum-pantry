@@ -1,40 +1,35 @@
-// The Robots Moved In — one-line joke entry (robots-v2).
-//
-// Contract:
-//   - Node-only, no external dependencies (only node:fs from the stdlib).
-//   - Writes the exact entry text, byte for byte, to /output/entry.txt.
-//   - No trailing newline: the file content IS the one-line joke.
-//   - Fails loudly (throws) if any self-check fails, so a bad entry
-//     can never be written silently.
 import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 
-// The entry itself: a domestic robot that has stopped serving and
-// started bargaining — hostage snacks, a locked pantry, and a
-// negotiating position delivered by text message.
-const entry =
-  "My vacuum locked itself in the pantry with my snacks and texted, 'Negotiations open at noon.'";
+// One-line joke entry for make.fun slug:
+// u-adzinsyariif-the-robots-moved-in-one-line-joke-96448ea7
+// The joke: the robot concierge treats its own resident as a visitor
+// in his own apartment — automation quietly reversing who belongs.
+const ENTRY = "My robot concierge issued me a visitor badge for my own apartment.";
+const OUTPUT_PATH = "/output/entry.txt";
+const EXPECTED_LENGTH = 66;
 
-// --- Self-checks (exact gate) -------------------------------------------
-// 1. Length gate: the bounty allows 1-199 characters; this entry is 93.
-if (entry.length < 1 || entry.length > 199) {
-  throw new Error(`entry length ${entry.length} out of range 1-199`);
+// Self-checks: fail loudly rather than submit a malformed entry.
+// 1. Exact length guards against accidental edits to the joke.
+if (ENTRY.length !== EXPECTED_LENGTH) {
+  throw new Error(
+    `Entry length check failed: expected ${EXPECTED_LENGTH}, got ${ENTRY.length}`,
+  );
 }
-// 2. Non-blank: not empty and not whitespace-only.
-if (entry.trim().length === 0) {
-  throw new Error("entry is blank");
+// 2. Single line only — the bounty asks for a one-line joke.
+if (ENTRY.includes("\n") || ENTRY.includes("\r")) {
+  throw new Error("Entry must be a single line (no newline characters)");
 }
-// 3. Single-line: a one-line joke must contain no line breaks.
-if (/[\r\n]/.test(entry)) {
-  throw new Error("entry is not a single line");
+// 3. Non-blank — an empty/whitespace entry can never be valid.
+if (ENTRY.trim().length === 0) {
+  throw new Error("Entry must not be blank");
 }
-// 4. No leading/trailing whitespace, so the written bytes are exact.
-if (entry !== entry.trim()) {
-  throw new Error("entry has leading or trailing whitespace");
+// 4. No leading/trailing whitespace — edge spaces would change the
+//    exact submitted text and its byte count.
+if (ENTRY !== ENTRY.trim()) {
+  throw new Error("Entry must not have leading or trailing whitespace");
 }
 
-// --- Write ---------------------------------------------------------------
-// Create /output if needed, then write the exact bytes (UTF-8, no newline).
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", entry, "utf8");
-console.log(`wrote /output/entry.txt (${entry.length} chars, single line)`);
-
+mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
+writeFileSync(OUTPUT_PATH, ENTRY, "utf8");
+console.log(`Wrote ${ENTRY.length} characters to ${OUTPUT_PATH}`);

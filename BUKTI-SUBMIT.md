@@ -1,27 +1,42 @@
-# Bukti — robots-v2
+# Bukti Build — robots-v3
 
-- Bounty slug: `u-adzinsyariif-the-robots-moved-in-one-line-joke-96448ea7`
-- Bounty link: https://make.fun/competitions/u-adzinsyariif-the-robots-moved-in-one-line-joke-96448ea7
-- Entry (93 chars): My vacuum locked itself in the pantry with my snacks and texted, 'Negotiations open at noon.'
-- Duel lokal: 24/25, menang 8-0
-- Cek duplikat: 0 (tidak ditemukan duplikat)
-- Entry sebelumnya (R1): rank 1619/2900
+- Slug: `u-adzinsyariif-the-robots-moved-in-one-line-joke-96448ea7`
+- Entry (66 karakter persis):
 
-## Hasil tes lokal (sesi clean-room ini)
+> My robot concierge issued me a visitor badge for my own apartment.
 
-Proses bertahap di sesi ini:
+- Status: build lokal selesai, BELUM submit, BELUM push GitHub (sesuai perintah).
 
-1. `main.ts` v1 ditulis: Node-only (`node:fs`), menulis teks persis ke
-   `/output/entry.txt`, self-check dasar panjang 1–199.
-2. Tes v1: salinan di `/tmp` dengan `/output` diganti folder temp, dijalankan
-   dengan `node` — output 93 byte, teks persis:
-   `My vacuum locked itself in the pantry with my snacks and texted, 'Negotiations open at noon.'`
-   sha256: `a7f5f96c7ff3f0b972392661c5ca8d1fe164dbb49eda393f09a46c2de2971adb`
-3. `main.ts` di-edit (v2): self-check lebih kuat (single-line, non-blank,
-   exact gate panjang + tanpa whitespace tepi) dan komentar lebih jelas —
-   teks entri tidak berubah.
-4. Tes v2 dua kali: kedua run byte-identical (`cmp` bersih), 93 byte,
-   sha256 sama di kedua run:
-   `a7f5f96c7ff3f0b972392661c5ca8d1fe164dbb49eda393f09a46c2de2971adb`
+## Hasil tes
 
-Belum di-submit dan belum di-push ke GitHub dari sesi ini.
+Tes dijalankan dari salinan `/tmp/robots-v3-test/` dengan `/output/entry.txt`
+diganti ke path temp, Node v24.22.1, `node --experimental-strip-types main.ts`.
+
+### Tahap 1–2: main.ts v1 (self-check panjang saja)
+
+- Output: `Wrote 66 characters to /tmp/robots-v3-test/output/entry.txt`
+- Ukuran: 66 byte
+- SHA-256: `d9aead86d0f498baf3fca3a73c1dbbe5004506e0c0065676f97d8ccfae1726ba`
+
+### Tahap 3–4: setelah EDIT memperkuat self-check
+
+Self-check final: exact length 66, single-line (tanpa `\n`/`\r`), non-blank,
+tanpa whitespace di tepi, plus komentar penjelasan.
+
+Dua run berturut-turut:
+
+| Run | Byte | SHA-256 |
+| --- | --- | --- |
+| 1 | 66 | `d9aead86d0f498baf3fca3a73c1dbbe5004506e0c0065676f97d8ccfae1726ba` |
+| 2 | 66 | `d9aead86d0f498baf3fca3a73c1dbbe5004506e0c0065676f97d8ccfae1726ba` |
+
+- `cmp run1.txt run2.txt` → byte-identical: yes
+- Isi file: 66 byte, 0 newline, persis teks entry di atas tanpa newline akhir.
+
+## File
+
+- `main.ts` — Node-only (`node:fs`/`node:path`), tanpa dependensi/network,
+  menulis entry persis ke `/output/entry.txt`.
+- `README.md` — judul, entry, cara jalan, badge make.fun/GitHub/Node.
+- `LICENSE` — MIT.
+- `BUKTI-SUBMIT.md` — file ini.
